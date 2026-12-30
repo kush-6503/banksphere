@@ -17,7 +17,7 @@ flowchart LR
 More: [architecture](docs/architecture.md), [database schema](docs/schema.md).
 
 ## Tests
-16 JUnit tests (7 unit, 6 database with Testcontainers, 3 HTTP security). Last saved run: 16 passed (November 2026). CI runs them on every push.
+16 JUnit tests (7 unit, 6 database with Testcontainers, 3 HTTP security). All 16 passed in GitHub Actions (December 2026), including the PostgreSQL Testcontainers tests. CI runs them on every push.
 ```bash
 cd backend && mvn -B verify          # Docker required for Testcontainers
 cd frontend && npm ci && npm run build
