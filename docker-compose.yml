@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: banksphere
+      POSTGRES_USER: banksphere
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-password}
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U banksphere -d banksphere"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/banksphere
+      DATABASE_USER: banksphere
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-password}
+      DEMO_FUNDING_ENABLED: ${DEMO_FUNDING_ENABLED:-false}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+      DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL:-}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
+      FRONTEND_ORIGIN: http://localhost:3001
+    ports: ["127.0.0.1:8080:8080"]
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["127.0.0.1:3001:80"]
+volumes:
+  postgres_data:

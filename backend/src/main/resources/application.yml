@@ -1,0 +1,33 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:false}
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/banksphere}
+    username: ${DATABASE_USER:banksphere}
+    password: ${DATABASE_PASSWORD:local-dev-password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+app:
+  admin:
+    email: ${DEMO_ADMIN_EMAIL:}
+    password: ${DEMO_ADMIN_PASSWORD:}
+  allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  demo-funding-enabled: ${DEMO_FUNDING_ENABLED:false}
