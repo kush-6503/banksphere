@@ -1,5 +1,7 @@
 # BankSphere: transactional banking demo
 
+**Stack:** Java 21 · Spring Boot · PostgreSQL · Flyway · React · TypeScript · Docker · JUnit · Testcontainers
+
 Java 21 and Spring Boot REST API with a React/TypeScript client and PostgreSQL. It moves **virtual money only** and exists to show correct transaction handling.
 
 ```mermaid
